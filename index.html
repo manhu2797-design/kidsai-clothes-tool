@@ -1,0 +1,304 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>童装AI穿版</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+SC:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+*{box-sizing:border-box}html,body{margin:0;min-height:100%;font-family:'Noto Sans SC',-apple-system,BlinkMacSystemFont,"SF Pro",system-ui,sans-serif;color:#2a2320;background:#f3ebe3}button,input,select{font:inherit}button{cursor:pointer}#root{min-height:100vh}
+.stage{min-height:100vh;display:grid;place-items:center;padding:24px 14px;background:radial-gradient(900px 520px at 10% -10%,#ffe0c2 0,transparent 62%),radial-gradient(800px 520px at 105% 30%,#ffd2a7 0,transparent 55%),#f3ebe3}
+.phone{width:402px;max-width:100%;height:874px;max-height:calc(100vh - 48px);border-radius:42px;overflow:hidden;background:#f7f7f7;box-shadow:0 30px 80px rgba(69,42,20,.22),0 0 0 1px rgba(0,0,0,.12);position:relative}
+.app{height:100%;display:flex;flex-direction:column;overflow:hidden;background:#f7f7f7}.top{height:44px;background:#f7f7f7;border-bottom:1px solid #e7ded6;display:grid;grid-template-columns:1fr auto 1fr;align-items:center;padding:0 12px;flex-shrink:0}.link{border:0;background:transparent;color:#ed6b1d;font-size:14px;text-align:left}.right{text-align:right;color:#6d625b}.tabs{height:34px;border-radius:999px;background:#ece5df;padding:3px;display:flex;gap:2px}.tab{border:0;background:transparent;border-radius:999px;padding:0 22px;color:#7b6f66;font-size:14px;font-weight:600}.tab.active{background:#fff;color:#ed6b1d;box-shadow:0 1px 6px rgba(0,0,0,.08)}
+.content{flex:1;overflow:auto;padding:10px 12px 92px}.card{background:#fff;border-radius:8px;padding:14px;margin-bottom:10px;border:1px solid #f0e8e0}.record{background:linear-gradient(135deg,#fff3e7,#ffe1c8);display:flex;align-items:center;gap:10px}.recordIcon{width:34px;height:34px;border-radius:50%;background:#fff;color:#f47a25;display:grid;place-items:center;font-weight:700}.recordMain{flex:1}.recordTitle{font-size:15px;font-weight:700}.recordSub{font-size:12px;color:#8e8177;margin-top:3px}.badge{border-radius:999px;background:#f47a25;color:#fff;padding:5px 9px;font-size:12px;font-weight:700}
+.sectionTitle{display:flex;align-items:center;justify-content:space-between;margin-bottom:12px}.title{font-size:16px;font-weight:800}.required{font-size:11px;color:#ed6b1d;background:#fff1e4;padding:2px 6px;border-radius:4px;margin-left:6px}.hintBtn{border:0;background:transparent;color:#ed6b1d;font-size:13px}
+.seg{display:flex;gap:10px;overflow:auto;padding-bottom:3px;margin-bottom:12px}.seg button,.chip{height:30px;border-radius:999px;border:1px solid #eaded3;background:#fff;color:#675c55;padding:0 13px;white-space:nowrap;font-size:13px}.seg button.active,.chip.active{border-color:#f47a25;color:#ed6b1d;background:#fff5ec;font-weight:700}
+.uploadGrid{display:grid;grid-template-columns:repeat(2,112px);gap:10px}.uploadGrid.multi{grid-template-columns:repeat(3,1fr)}.upload{height:112px;border:1.5px dashed #d6c9bf;background:#f4efeb;border-radius:12px;display:flex;align-items:center;justify-content:center;flex-direction:column;gap:7px;position:relative;overflow:hidden;color:#9c8f86;font-size:12px}.upload.tall{height:auto;aspect-ratio:1/1}.upload img{width:100%;height:100%;object-fit:cover}.del{position:absolute;right:6px;top:6px;width:21px;height:21px;border:0;border-radius:50%;background:rgba(0,0,0,.54);color:#fff;display:grid;place-items:center;font-size:13px}.plus{font-size:30px;line-height:1;color:#bdada1}
+.rowBtns{display:grid;grid-template-columns:1fr 1fr;gap:10px}.primary,.ghost{height:40px;border-radius:999px;border:0;font-weight:700}.primary{background:linear-gradient(135deg,#ffb06c,#f47a25);color:#fff;box-shadow:0 4px 12px rgba(244,122,37,.25)}.primary:disabled{background:#d9d1ca;box-shadow:none;cursor:not-allowed}.ghost{background:#fff;border:1px solid #eaded3;color:#3c342f}
+.selectedStrip,.modelGrid,.tryonGrid{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}.modelCard,.imageCard{position:relative;border-radius:8px;overflow:hidden;background:#f4eee8;aspect-ratio:3/4;border:2px solid transparent}.modelCard.selected,.imageCard.selected{border-color:#f47a25;box-shadow:0 3px 12px rgba(244,122,37,.25)}.modelCard img,.imageCard img{width:100%;height:100%;object-fit:cover;display:block}.check{position:absolute;right:6px;top:6px;width:22px;height:22px;border-radius:50%;background:#f47a25;color:#fff;display:grid;place-items:center;font-size:13px;font-weight:800}.label{position:absolute;left:0;right:0;bottom:0;background:linear-gradient(to top,rgba(0,0,0,.55),transparent);color:#fff;font-size:11px;padding:18px 7px 6px}
+.filters{display:flex;flex-direction:column;gap:10px;margin-bottom:12px}.filterRow{display:flex;align-items:center;gap:8px}.filterRow>span{width:58px;color:#766b63;font-size:13px;flex-shrink:0}.bottom{position:absolute;left:0;right:0;bottom:0;background:#fff;border-top:1px solid #eee4dc;padding:10px 14px 18px}.balance{display:flex;align-items:center;gap:8px;font-size:13px;margin-bottom:9px}.balance b{color:#df5d10}.spacer{flex:1}
+.historyGrid{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}.hist{position:relative;aspect-ratio:3/4;border-radius:8px;overflow:hidden;background:#f3ebe3}.hist img,.hist video{width:100%;height:100%;object-fit:cover}.empty{height:420px;display:flex;flex-direction:column;align-items:center;justify-content:center;color:#9d9189;gap:14px}.navPage{height:100%;display:flex;flex-direction:column;background:#fff}.navBar{height:50px;display:grid;grid-template-columns:60px 1fr 60px;align-items:center;border-bottom:1px solid #eee5dd;padding:0 12px;flex-shrink:0}.navTitle{text-align:center;font-weight:800}.scroll{flex:1;overflow:auto;padding:12px 12px 86px}.resultHero{background:#fff;border-radius:8px;overflow:hidden;aspect-ratio:3/4}.resultHero img,.resultHero video{width:100%;height:100%;object-fit:cover}.thumbs{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin-top:10px}.thumb{aspect-ratio:3/4;border-radius:8px;overflow:hidden;border:2px solid transparent;background:#f3ebe3}.thumb.active{border-color:#f47a25}.thumb img,.thumb video{width:100%;height:100%;object-fit:cover}
+.progressBox{height:430px;background:#fff;border-radius:8px;display:flex;align-items:center;justify-content:center;flex-direction:column;gap:14px}.ring{width:96px;height:96px;border-radius:50%;border:8px solid #ffe3c9;border-top-color:#f47a25;animation:spin 1s linear infinite}@keyframes spin{to{transform:rotate(360deg)}}.toast{position:absolute;left:24px;right:24px;bottom:110px;background:rgba(42,35,32,.88);color:#fff;border-radius:8px;padding:10px 12px;text-align:center;font-size:13px;z-index:50}
+.modalMask{position:absolute;inset:0;background:rgba(31,22,16,.44);z-index:30;display:flex;align-items:flex-end}.sheet{background:#fff;border-radius:18px 18px 0 0;width:100%;max-height:76%;overflow:auto;padding:16px}.sheetHead{display:flex;justify-content:space-between;align-items:center;margin-bottom:12px}.sheetTitle{font-weight:800}.field{display:flex;flex-direction:column;gap:6px;margin-bottom:10px}.field label{font-size:13px;color:#6d625b}.field input,.field select{height:38px;border:1px solid #e2d8cf;border-radius:8px;padding:0 10px;background:#fff}.videoPromptGrid{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}.videoPrompt{min-width:0;border:1px solid #eee2d7;border-radius:8px;padding:6px;background:#fff}.videoPrompt.active{border-color:#f47a25;background:#fff6ed}.videoThumb{width:100%;aspect-ratio:3/4;border-radius:7px;background:#111;object-fit:cover;margin-bottom:6px}.videoPrompt b{display:block;font-size:12px;line-height:1.25;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.videoPrompt .small{display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;line-height:1.25;margin-top:2px}.small{font-size:12px;color:#897d74}.sourceTabs{display:grid;grid-template-columns:1fr 1fr;background:#f0e9e2;border-radius:999px;padding:3px;margin-bottom:12px}.sourceTabs button{border:0;border-radius:999px;height:32px;background:transparent;color:#776b63;font-weight:700}.sourceTabs button.active{background:#fff;color:#ed6b1d}.fail{color:#d93025}.ok{color:#16a34a}
+</style>
+</head>
+<body>
+<div id="root"></div>
+<script src="https://unpkg.com/react@18.3.1/umd/react.development.js" crossorigin="anonymous"></script>
+<script src="https://unpkg.com/react-dom@18.3.1/umd/react-dom.development.js" crossorigin="anonymous"></script>
+<script src="https://unpkg.com/@babel/standalone@7.29.0/babel.min.js" crossorigin="anonymous"></script>
+<script src="config.js"></script>
+<script type="text/babel">
+const {useEffect,useMemo,useRef,useState} = React;
+const API = window.KIDS_TRYON_API || 'http://localhost:8686';
+const MODE_LABELS = {single:'单款',suit:'套装',frontBack:'正反面',multiColor:'单款多色'};
+const AGE_GROUPS = ['婴童','中小童','中大童','青少年'];
+const normalizeAgeLabel = (v) => String(v || '') === '大童' ? '青少年' : String(v || '');
+const fallbackImg = (i)=>`data:image/svg+xml;utf8,${encodeURIComponent(`<svg xmlns="http://www.w3.org/2000/svg" width="300" height="400"><defs><linearGradient id="g" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#fff3e7"/><stop offset="1" stop-color="#ffc68f"/></linearGradient></defs><rect width="300" height="400" fill="url(#g)"/><circle cx="150" cy="105" r="42" fill="#fff" stroke="#d98235" stroke-width="4"/><path d="M92 230c0-58 28-88 58-88s58 30 58 88v36H92z" fill="#fff" stroke="#d98235" stroke-width="4"/><path d="M112 266h76l-8 76h-60z" fill="#fff" stroke="#d98235" stroke-width="4"/><text x="150" y="378" text-anchor="middle" font-size="28" fill="#d98235" font-family="Arial">KIDS ${i+1}</text></svg>`)}`;
+
+async function api(path, opts={}){
+  const res = await fetch(API + path, {headers:{'Content-Type':'application/json'}, ...opts});
+  const data = await res.json().catch(()=>({}));
+  if(!res.ok || data.error) throw new Error(data.error || `请求失败 ${res.status}`);
+  return data;
+}
+function fileToData(file){
+  return new Promise((resolve,reject)=>{
+    const r = new FileReader();
+    r.onload = ()=> {
+      const dataUrl = r.result;
+      resolve({file, dataUrl, b64:String(dataUrl).split(',')[1], media:file.type || 'image/jpeg', id:crypto.randomUUID()});
+    };
+    r.onerror = reject;
+    r.readAsDataURL(file);
+  });
+}
+function useToast(){
+  const [msg,setMsg] = useState('');
+  const show = (m)=>{setMsg(m); setTimeout(()=>setMsg(''),2200)};
+  return [msg,show];
+}
+function Header({feature,setFeature,onHistory}){
+  return <div className="top">
+    <button className="link" onClick={()=>{}}>退出</button>
+    <div className="tabs">
+      <button className={'tab '+(feature==='image'?'active':'')} onClick={()=>setFeature('image')}>AI穿版</button>
+      <button className={'tab '+(feature==='video'?'active':'')} onClick={()=>setFeature('video')}>AI视频</button>
+    </div>
+    <button className="link right" onClick={onHistory}>创作记录</button>
+  </div>
+}
+function RecordCard({count,running,onClick,label='创作记录'}){
+  if(!count) return null;
+  return <div className="card record" onClick={onClick}>
+    <div className="recordIcon">↻</div>
+    <div className="recordMain"><div className="recordTitle">{label}</div><div className="recordSub">共 {count} 条生成记录</div></div>
+    {running && <div className="badge">进行中 ›</div>}
+  </div>
+}
+function UploadBox({item,label,onPick,onRemove,tall=false}){
+  return <div className={'upload '+(tall?'tall':'')} onClick={onPick}>
+    {item ? <><img src={item.dataUrl}/><button className="del" onClick={(e)=>{e.stopPropagation();onRemove();}}>×</button></> : <><div className="plus">+</div><span>{label}</span></>}
+  </div>
+}
+function ModelCard({model,idx,selected,onClick}){
+  return <div className={'modelCard '+(selected?'selected':'')} onClick={onClick}>
+    <img src={model.url ? API + model.url.replace(API,'') : fallbackImg(idx)} />
+    {selected && <div className="check">✓</div>}
+  </div>
+}
+function ImageCard({src,selected,onClick,label}){
+  return <div className={'imageCard '+(selected?'selected':'')} onClick={onClick}>
+    <img src={src}/>{selected && <div className="check">✓</div>}{label && <div className="label">{label}</div>}
+  </div>
+}
+
+function ImageHome({state,setState,navigate,show}){
+  const fileRefs = {single:useRef(null),suitTop:useRef(null),suitBottom:useRef(null),front:useRef(null),back:useRef(null),multi:useRef(null)};
+  const mode = state.uploadMode;
+  const setMode = (m)=>setState(s=>({...s,uploadMode:m}));
+  const setCloth = (key,val)=>setState(s=>({...s,cloth:{...s.cloth,[key]:val}}));
+  const addMulti = async(e)=>{
+    const files = [...(e.target.files||[])].slice(0, 5-state.cloth.multi.length);
+    e.target.value='';
+    const items = await Promise.all(files.map(fileToData));
+    setState(s=>({...s,cloth:{...s.cloth,multi:[...s.cloth.multi,...items].slice(0,5)}}));
+  };
+  const pickOne = async(key,e)=>{
+    const f = e.target.files?.[0]; e.target.value='';
+    if(f) setCloth(key, await fileToData(f));
+  };
+  const clothingItems = getClothingItems(state);
+  const modeReady = mode==='suit'
+    ? !!(state.cloth.suitTop && state.cloth.suitBottom)
+    : mode==='frontBack'
+      ? !!(state.cloth.front || state.cloth.back)
+      : clothingItems.length>0;
+  const canSubmit = modeReady && state.modelsSelected.length>0 && !state.submitting;
+  const submit = async()=>{
+    if(!canSubmit) return;
+    setState(s=>({...s,submitting:true}));
+    try{
+      const tasks = [];
+      for(const model of state.modelsSelected){
+        const data = await api('/api/tasks',{method:'POST',body:JSON.stringify({
+          upload_mode: state.uploadMode,
+          clothing_items: clothingItems.map(x=>({role:x.role,b64:x.item.b64,media:x.item.media})),
+          ref_model_path: model.encodedPath || (model.is_custom ? 'custom:'+model.id : ''),
+          ref_model_category: model.category || '',
+          ref_model_rel_path: model.rel_path || '',
+          age_group: model.age_group || '',
+          gender: model.gender || '',
+        })});
+        tasks.push(data.task_id);
+      }
+      navigate('generating',{taskId:tasks[0]});
+    }catch(e){show(e.message)} finally {setState(s=>({...s,submitting:false}))}
+  };
+  return <><div className="content">
+    <RecordCard count={state.history.length} running={state.history.some(t=>!['completed','failed'].includes(t.status))} onClick={()=>navigate('history')} />
+    <div className="card">
+      <div className="sectionTitle"><div><span className="title">上传照片</span><span className="required">必选</span></div><button className="hintBtn" onClick={()=>show('支持真人图、人台图、平铺图；请避免模糊、遮挡、多人主体不清晰。')}>图片规则 ?</button></div>
+      <div className="seg">{Object.entries(MODE_LABELS).map(([k,v])=><button key={k} className={mode===k?'active':''} onClick={()=>setMode(k)}>{v}</button>)}</div>
+      {mode==='single' && <div className="uploadGrid"><UploadBox item={state.cloth.single} label="上传服装图" onPick={()=>fileRefs.single.current.click()} onRemove={()=>setCloth('single',null)}/><input ref={fileRefs.single} type="file" accept="image/*" hidden onChange={(e)=>pickOne('single',e)}/></div>}
+      {mode==='suit' && <div className="uploadGrid"><UploadBox item={state.cloth.suitTop} label="上传上衣" onPick={()=>fileRefs.suitTop.current.click()} onRemove={()=>setCloth('suitTop',null)}/><UploadBox item={state.cloth.suitBottom} label="上传下装" onPick={()=>fileRefs.suitBottom.current.click()} onRemove={()=>setCloth('suitBottom',null)}/><input ref={fileRefs.suitTop} type="file" accept="image/*" hidden onChange={(e)=>pickOne('suitTop',e)}/><input ref={fileRefs.suitBottom} type="file" accept="image/*" hidden onChange={(e)=>pickOne('suitBottom',e)}/></div>}
+      {mode==='frontBack' && <div className="uploadGrid"><UploadBox item={state.cloth.front} label="上传正面" onPick={()=>fileRefs.front.current.click()} onRemove={()=>setCloth('front',null)}/><UploadBox item={state.cloth.back} label="上传反面" onPick={()=>fileRefs.back.current.click()} onRemove={()=>setCloth('back',null)}/><input ref={fileRefs.front} type="file" accept="image/*" hidden onChange={(e)=>pickOne('front',e)}/><input ref={fileRefs.back} type="file" accept="image/*" hidden onChange={(e)=>pickOne('back',e)}/></div>}
+      {mode==='multiColor' && <div className="uploadGrid multi">{state.cloth.multi.map((it,i)=><UploadBox key={it.id} tall item={it} label="" onPick={()=>{}} onRemove={()=>setState(s=>({...s,cloth:{...s.cloth,multi:s.cloth.multi.filter((_,x)=>x!==i)}}))}/>) }{state.cloth.multi.length<5 && <UploadBox tall item={null} label={`${state.cloth.multi.length}/5`} onPick={()=>fileRefs.multi.current.click()} onRemove={()=>{}}/>}<input ref={fileRefs.multi} type="file" multiple accept="image/*" hidden onChange={addMulti}/></div>}
+    </div>
+    <div className="rowBtns">
+      <button className="primary" onClick={()=>navigate('models')}>选择穿版模特</button>
+      <button className="ghost" onClick={()=>setState(s=>({...s,customOpen:true}))}>我的模特</button>
+    </div>
+    {state.modelsSelected.length>0 && <div className="card"><div className="sectionTitle"><span className="title">已选模特</span><span className="small">{state.modelsSelected.length}/5</span></div><div className="selectedStrip">{state.modelsSelected.map((m,i)=><ModelCard key={m.key} model={m} idx={i} selected onClick={()=>setState(s=>({...s,modelsSelected:s.modelsSelected.filter(x=>x.key!==m.key)}))}/>)}</div></div>}
+    <div className="card"><div className="sectionTitle"><span className="title">常用模特</span><span className="small">生成效果和模特不完全一致</span></div><div className="modelGrid">{state.models.slice(0,3).map((m,i)=><ModelCard key={m.key} model={m} idx={i} selected={state.modelsSelected.some(x=>x.key===m.key)} onClick={()=>toggleModel(state,setState,m,show)}/>)}</div></div>
+  </div>
+  <div className="bottom"><div className="balance"><span>剩余衣豆</span><b>--</b><span className="spacer"/><button className="ghost" style={{height:28,padding:'0 14px'}}>充值</button></div><button className="primary" disabled={!canSubmit} onClick={submit}>{state.submitting?'提交中...':'一键穿版'}</button></div></>
+}
+
+function getClothingItems(state){
+  const c = state.cloth, m = state.uploadMode;
+  if(m==='single') return c.single ? [{role:'单款服装图',item:c.single}] : [];
+  if(m==='suit') return [['上衣',c.suitTop],['下装',c.suitBottom]].filter(x=>x[1]).map(([role,item])=>({role,item}));
+  if(m==='frontBack') return [['正面',c.front],['反面',c.back]].filter(x=>x[1]).map(([role,item])=>({role,item}));
+  return c.multi.map((item,i)=>({role:`多色款${i+1}`,item}));
+}
+function toggleModel(state,setState,model,show){
+  const exists = state.modelsSelected.some(x=>x.key===model.key);
+  if(exists) setState(s=>({...s,modelsSelected:s.modelsSelected.filter(x=>x.key!==model.key)}));
+  else if(state.modelsSelected.length>=5) show('最多选择5个模特');
+  else setState(s=>({...s,modelsSelected:[...s.modelsSelected,model]}));
+}
+
+function ModelsPage({state,setState,navigate,show}){
+  const [gender,setGender]=useState('全部'),[age,setAge]=useState('全部'),[part,setPart]=useState('全部');
+  const list = useMemo(()=>state.models.filter(m=>{
+    const text = `${m.category||''}${m.age_group||''}${m.gender||''}${m.notes||''}`;
+    const modelAge = normalizeAgeLabel(m.age_group || m.category);
+    const ageOk = age === '全部' || modelAge === age;
+    const genderOk = gender === '全部' || text.includes(gender);
+    return genderOk && ageOk;
+  }),[state.models,gender,age]);
+  return <div className="navPage"><div className="navBar"><button className="link" onClick={()=>{setGender('全部');setAge('全部');setPart('全部')}}>重置</button><div className="navTitle">选择穿版模特</div><button className="link right" onClick={()=>navigate('home')}>关闭</button></div>
+    <div className="scroll"><div className="filters">
+      <div className="filterRow"><span>模特类型</span>{['全部','女童','男童'].map(x=><button key={x} className={'chip '+(gender===x?'active':'')} onClick={()=>setGender(x)}>{x}</button>)}</div>
+      <div className="filterRow"><span>年龄段</span><div className="seg" style={{margin:0}}>{['全部',...AGE_GROUPS].map(x=><button key={x} className={age===x?'active':''} onClick={()=>setAge(x)}>{x}</button>)}</div></div>
+      <div className="filterRow"><span>展示部位</span>{['全部','全身','上半身','下半身'].map(x=><button key={x} className={'chip '+(part===x?'active':'')} onClick={()=>setPart(x)}>{x}</button>)}</div>
+    </div><div className="sectionTitle"><span className="title">模特图库</span><span className="small">共 {list.length} 个</span></div><div className="modelGrid">{list.map((m,i)=><ModelCard key={m.key} model={m} idx={i} selected={state.modelsSelected.some(x=>x.key===m.key)} onClick={()=>toggleModel(state,setState,m,show)}/>)}</div></div>
+    <div className="bottom"><button className="primary" onClick={()=>navigate('home')}>确认选择 ({state.modelsSelected.length})</button></div></div>
+}
+
+function GeneratingPage({taskId,navigate,show,refresh}){
+  const [task,setTask]=useState(null);
+  useEffect(()=>{let timer; const poll=async()=>{try{const t=await api('/api/tasks/'+taskId);setTask(t);if(['completed','failed'].includes(t.status)){clearInterval(timer);refresh(); if(t.status==='completed') setTimeout(()=>navigate('result',{taskId}),400)}}catch(e){show(e.message)}}; poll(); timer=setInterval(poll,2200); return()=>clearInterval(timer)},[taskId]);
+  const done=(task?.generated_images||[]).filter(x=>x.status==='ok').length;
+  return <div className="navPage"><div className="navBar"><button className="link" onClick={()=>navigate('home')}>返回</button><div className="navTitle">AI穿版</div><div/></div><div className="scroll"><div className="card"><div className="recordTitle">任务 #{String(taskId).slice(0,8)}</div><div className="recordSub">{task?.step || '排队中...'}</div></div><div className="progressBox"><div className="ring"/><div className="title">AI正在生成 ({done}/4)</div><div className="small">正在生成中，可先离开</div>{task?.status==='failed' && <div className="fail">{task.error}</div>}</div></div></div>
+}
+function ResultPage({taskId,navigate,show}){
+  const [task,setTask]=useState(null),[active,setActive]=useState(0);
+  useEffect(()=>{api('/api/tasks/'+taskId).then(setTask).catch(e=>show(e.message))},[taskId]);
+  const imgs=(task?.generated_images||[]).filter(x=>x.status==='ok'&&x.url).map(x=>x.url);
+  return <div className="navPage"><div className="navBar"><button className="link" onClick={()=>navigate('home')}>返回</button><div className="navTitle">穿版结果</div><button className="link right" onClick={()=>show('浏览器环境已打开图片，可长按或右键保存。')}>保存</button></div><div className="scroll">{imgs.length ? <><div className="card"><div className="recordTitle">任务 #{String(taskId).slice(0,8)} <span className="ok">已完成</span></div><div className="recordSub">共 {imgs.length} 张图</div></div><div className="resultHero"><img src={imgs[active]}/></div><div className="thumbs">{imgs.map((u,i)=><div className={'thumb '+(active===i?'active':'')} onClick={()=>setActive(i)}><img src={u}/></div>)}</div><div className="rowBtns" style={{marginTop:14}}><button className="ghost">不满意</button><button className="primary" onClick={()=>navigate('video')}>生成AI视频</button></div></> : <div className="empty">暂无生成结果</div>}</div></div>
+}
+function HistoryPage({items,type,navigate}){
+  return <div className="navPage"><div className="navBar"><button className="link" onClick={()=>navigate(type==='video'?'video':'home')}>返回</button><div className="navTitle">{type==='video'?'视频创作记录':'穿版创作记录'}</div><div/></div>{items.length===0?<div className="empty">暂无创作记录</div>:<div className="scroll"><div className="historyGrid">{items.map((t,i)=>{
+    const img = type==='video' ? (t.image_urls?.[0]) : `/api/tasks/${t.id}/clothing-image`;
+    const ok = t.status==='completed';
+    return <div className="hist" onClick={()=> ok && navigate(type==='video'?'videoResult':'result',{taskId:t.id})}><img src={img.startsWith('http')?img:API+img}/><div className="badge" style={{position:'absolute',right:6,top:6,background:ok?'#16a34a':'#f47a25'}}>{ok?'已完成':t.status==='failed'?'失败':'生成中'}</div><div className="label">#{String(t.id).slice(0,6)}</div></div>
+  })}</div></div>}</div>
+}
+
+function VideoHome({state,setState,navigate,show}){
+  const [source,setSource]=useState('tryon'),fileRef=useRef(null);
+  const [upload,setUpload]=useState(null),[selected,setSelected]=useState(new Set()),[prompt,setPrompt]=useState(null),[bgm,setBgm]=useState(null),[submitting,setSubmitting]=useState(false);
+  useEffect(()=>{if(state.videoPrompts.length && !prompt) setPrompt(state.videoPrompts[0])},[state.videoPrompts]);
+  const selectedUrls = source==='tryon' ? [...selected] : upload ? [upload] : [];
+  const submit=async()=>{
+    if(!selectedUrls.length) return show('请选择或上传图片');
+    if(!prompt) return show('请选择视频案例');
+    setSubmitting(true);
+    try{
+      let body = {prompt_id:prompt.id,prompt_name:prompt.name,bgm_id:bgm?.id};
+      if(source==='tryon') body.image_urls=selectedUrls; else body.upload_images=[{b64:upload.b64,media:upload.media}];
+      const data=await api('/api/video/tasks',{method:'POST',body:JSON.stringify(body)});
+      navigate('videoGenerating',{taskId:data.task_id});
+    }catch(e){show(e.message)} finally{setSubmitting(false)}
+  };
+  return <><div className="content"><RecordCard count={state.videoHistory.length} running={state.videoHistory.some(t=>!['completed','failed'].includes(t.status))} onClick={()=>navigate('videoHistory')} label="视频创作记录"/>
+    <div className="sourceTabs"><button className={source==='tryon'?'active':''} onClick={()=>setSource('tryon')}>穿版图</button><button className={source==='upload'?'active':''} onClick={()=>setSource('upload')}>上传图片</button></div>
+    {source==='tryon' ? <div className="card"><div className="sectionTitle"><span className="title">选择穿版图</span><span className="small">最多2张</span></div>{state.tryonImages.length ? <div className="tryonGrid">{state.tryonImages.slice(0,6).map((img,i)=><ImageCard key={img.image_url} src={img.thumb_url||img.image_url} selected={selected.has(img.image_url)} label={`图${i+1}`} onClick={()=>setSelected(s=>{const n=new Set(s); if(n.has(img.image_url))n.delete(img.image_url); else if(n.size<2)n.add(img.image_url); else show('最多选择2张'); return n})}/>)}</div> : <div className="empty" style={{height:180}}>暂无穿版图，请先生成穿版结果</div>}</div> :
+    <div className="card"><UploadBox item={upload} label="上传图片" tall onPick={()=>fileRef.current.click()} onRemove={()=>setUpload(null)}/><input ref={fileRef} type="file" accept="image/*" hidden onChange={async(e)=>{const f=e.target.files?.[0];e.target.value=''; if(f)setUpload(await fileToData(f))}}/></div>}
+    <div className="card"><div className="sectionTitle"><span className="title">选择视频案例</span></div>{state.videoPrompts.length ? <div className="videoPromptGrid">{state.videoPrompts.map(p=><div key={p.id} className={'videoPrompt '+(prompt?.id===p.id?'active':'')} onClick={()=>setPrompt(p)}>
+      {p.videoUrl && <video className="videoThumb" src={API + p.videoUrl} muted playsInline preload="metadata"/>}
+      <b>{p.name}</b><div className="small">{p.remark || p.promptText || '童装动态展示'}</div>
+    </div>)}</div> : <div className="empty" style={{height:120}}>请先在后台上传视频案例</div>}</div>
+    {state.bgms.length>0 && <div className="card"><div className="sectionTitle"><span className="title">背景音乐</span><span className="small">{bgm?.name||'未选择'}</span></div><div className="seg">{state.bgms.slice(0,8).map(b=><button className={bgm?.id===b.id?'active':''} onClick={()=>setBgm(b)}>{b.name}</button>)}</div></div>}
+  </div><div className="bottom"><div className="balance"><span>剩余视频次数</span><b>--</b><span className="spacer"/></div><button className="primary" disabled={!selectedUrls.length||!prompt||submitting} onClick={submit}>{submitting?'提交中...':'生成视频'}</button></div></>
+}
+function VideoGenerating({taskId,navigate,show,refresh}){
+  const [task,setTask]=useState(null);
+  useEffect(()=>{let timer; const poll=async()=>{try{const t=await api('/api/video/tasks/'+taskId);setTask(t);if(['completed','failed'].includes(t.status)){clearInterval(timer);refresh(); if(t.status==='completed') setTimeout(()=>navigate('videoResult',{taskId}),400)}}catch(e){show(e.message)}}; poll(); timer=setInterval(poll,3500); return()=>clearInterval(timer)},[taskId]);
+  const done=(task?.videos||[]).filter(v=>v.status===10&&v.video_url).length;
+  return <div className="navPage"><div className="navBar"><button className="link" onClick={()=>navigate('video')}>返回</button><div className="navTitle">AI视频</div><div/></div><div className="scroll"><div className="card"><div className="recordTitle">视频任务 #{String(taskId).slice(0,8)}</div><div className="recordSub">{task?.step || '排队中...'}</div></div><div className="progressBox"><div className="ring"/><div className="title">AI正在生成视频 ({done}/{task?.image_urls?.length||1})</div><div className="small">视频生成通常需要更久，请保持后端服务运行</div>{task?.status==='failed' && <div className="fail">{task.error}</div>}</div></div></div>
+}
+function VideoResult({taskId,navigate,show}){
+  const [task,setTask]=useState(null),[active,setActive]=useState(0);
+  useEffect(()=>{api('/api/video/tasks/'+taskId).then(setTask).catch(e=>show(e.message))},[taskId]);
+  const videos=(task?.videos||[]).filter(v=>v.status===10&&v.video_url);
+  return <div className="navPage"><div className="navBar"><button className="link" onClick={()=>navigate('video')}>返回</button><div className="navTitle">视频结果</div><button className="link right" onClick={()=>show('浏览器环境已打开视频，可长按或右键保存。')}>保存</button></div><div className="scroll">{videos.length ? <><div className="resultHero"><video src={videos[active].video_url} controls playsInline poster={videos[active].cover_url}/></div><div className="thumbs">{videos.map((v,i)=><div className={'thumb '+(active===i?'active':'')} onClick={()=>setActive(i)}><video src={v.video_url} muted playsInline poster={v.cover_url}/></div>)}</div></> : <div className="empty">暂无视频结果</div>}</div></div>
+}
+
+function CustomModelSheet({state,setState,show,refresh}){
+  const fileRef=useRef(null); const [image,setImage]=useState(null); const [saving,setSaving]=useState(false);
+  const save=async()=>{if(!image)return show('请上传模特图片'); setSaving(true); try{await api('/api/custom-models',{method:'POST',body:JSON.stringify({image_b64:image.b64,image_media:image.media})}); await refresh(); setState(s=>({...s,customOpen:false})); show('我的模特已保存')}catch(e){show(e.message)}finally{setSaving(false)}};
+  return <div className="modalMask" onClick={()=>setState(s=>({...s,customOpen:false}))}><div className="sheet" onClick={e=>e.stopPropagation()}><div className="sheetHead"><div className="sheetTitle">我的模特</div><button className="link right" onClick={()=>setState(s=>({...s,customOpen:false}))}>关闭</button></div>
+    <UploadBox item={image} tall label="上传模特图" onPick={()=>fileRef.current.click()} onRemove={()=>setImage(null)}/><input ref={fileRef} type="file" accept="image/*" hidden onChange={async(e)=>{const f=e.target.files?.[0];e.target.value=''; if(f)setImage(await fileToData(f))}}/>
+    <button className="primary" style={{width:'100%',marginTop:8}} onClick={save} disabled={saving}>{saving?'保存中...':'保存模特'}</button>
+  </div></div>
+}
+
+function App(){
+  const [toast,show]=useToast();
+  const [feature,setFeature]=useState('image');
+  const [page,setPage]=useState('home');
+  const [route,setRoute]=useState({});
+  const [state,setState]=useState({uploadMode:'single',cloth:{single:null,suitTop:null,suitBottom:null,front:null,back:null,multi:[]},models:[],modelsSelected:[],history:[],videoHistory:[],tryonImages:[],videoPrompts:[],bgms:[],customOpen:false,submitting:false});
+  const navigate=(p,data={})=>{setPage(p);setRoute(data)};
+  const loadModels=async()=>{
+    const data=await api('/api/models'); const list=[];
+    (data.categories||[]).forEach(cat=>(cat.images||[]).forEach((img,i)=>list.push({key:(img.is_custom?'custom:':'sys:')+(img.rel_path||img.filename||i),id:img.rel_path, category:img.category, url:img.url, encodedPath:img.is_custom?'custom:'+img.rel_path:img.url?.replace('/api/model-image/',''), rel_path:img.rel_path, age_group:img.age_group||cat.name, height_cm:img.height_cm||'', gender:img.gender||'', is_custom:!!img.is_custom})));
+    setState(s=>({...s,models:list}));
+  };
+  const refresh=async()=>{
+    const [tasks,videos,tryon,prompts,bgms]=await Promise.allSettled([api('/api/tasks'),api('/api/video/tasks'),api('/api/video/tryon-images'),api('/api/video/cases'),api('/api/video/bgms')]);
+    setState(s=>({...s,
+      history:tasks.status==='fulfilled'?tasks.value.tasks||[]:s.history,
+      videoHistory:videos.status==='fulfilled'?videos.value.tasks||[]:s.videoHistory,
+      tryonImages:tryon.status==='fulfilled'?tryon.value.images||[]:s.tryonImages,
+      videoPrompts:prompts.status==='fulfilled'?prompts.value.cases||[]:s.videoPrompts,
+      bgms:bgms.status==='fulfilled'?bgms.value.bgms||[]:s.bgms,
+    }));
+  };
+  useEffect(()=>{loadModels().catch(e=>show(e.message)); refresh().catch(()=>{})},[]);
+  useEffect(()=>{if(page==='home'||page==='video') refresh().catch(()=>{})},[page]);
+  const activeFeature = page.startsWith('video') ? 'video' : feature;
+  return <div className="stage"><div className="phone"><div className="app">
+    {(page==='home'||page==='video') && <Header feature={activeFeature} setFeature={(f)=>{setFeature(f);setPage(f==='video'?'video':'home')}} onHistory={()=>navigate(activeFeature==='video'?'videoHistory':'history')}/>}
+    {page==='home' && <ImageHome state={state} setState={setState} navigate={navigate} show={show}/>}
+    {page==='models' && <ModelsPage state={state} setState={setState} navigate={navigate} show={show}/>}
+    {page==='generating' && <GeneratingPage taskId={route.taskId} navigate={navigate} show={show} refresh={refresh}/>}
+    {page==='result' && <ResultPage taskId={route.taskId} navigate={navigate} show={show}/>}
+    {page==='history' && <HistoryPage items={state.history} type="image" navigate={navigate}/>}
+    {page==='video' && <VideoHome state={state} setState={setState} navigate={navigate} show={show}/>}
+    {page==='videoGenerating' && <VideoGenerating taskId={route.taskId} navigate={navigate} show={show} refresh={refresh}/>}
+    {page==='videoResult' && <VideoResult taskId={route.taskId} navigate={navigate} show={show}/>}
+    {page==='videoHistory' && <HistoryPage items={state.videoHistory} type="video" navigate={navigate}/>}
+    {state.customOpen && <CustomModelSheet state={state} setState={setState} show={show} refresh={loadModels}/>}
+    {toast && <div className="toast">{toast}</div>}
+  </div></div></div>
+}
+ReactDOM.createRoot(document.getElementById('root')).render(<App/>);
+</script>
+</body>
+</html>
